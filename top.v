@@ -49,9 +49,24 @@ wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in time
 //Stopwatch Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
 
+stopwatch stopwatch_inst(
+    .clk(clk_1Hz),
+    .en(sw[1] & ~sw[0]),
+    .rst(btnC),
+    .state(led[8:3])
+);
 
 //Timer Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
+
+timer timer_inst(
+    .clk(clk_1Hz),
+    .en(sw[1] & sw[0]),
+    .rst(btnC),
+    .load(sw[2]),
+    .load_value(sw[15:10]),
+    .state(led[15:10])
+);
 
 
 endmodule
